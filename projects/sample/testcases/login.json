@@ -1,0 +1,27 @@
+[
+  {
+    "testCase": "TC_LOGIN_001",
+    "page": "login",
+    "path": "/login",
+    "userRef": "valid_user",
+    "steps": ["login"],
+    "expected": {
+      "url": "secure",
+      "textVisible": "You logged into a secure area",
+      "elementVisible": "successBanner"
+    },
+    "tags": ["smoke", "login", "positive"]
+  },
+  {
+    "testCase": "TC_LOGIN_002",
+    "page": "login",
+    "path": "/login",
+    "userRef": "invalid_user",
+    "steps": ["login"],
+    "expected": {
+      "url": "login",
+      "textVisible": "Your password is invalid"
+    },
+    "tags": ["regression", "login", "negative"]
+  }
+]

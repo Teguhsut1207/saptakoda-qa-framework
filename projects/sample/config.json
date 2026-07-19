@@ -1,0 +1,9 @@
+{
+  "projectName": "sample",
+  "defaultEnv": "staging",
+  "screenshots": "on-failure",
+  "trace": "on-failure",
+  "video": "off",
+  "retries": 1,
+  "timeout": 30000
+}

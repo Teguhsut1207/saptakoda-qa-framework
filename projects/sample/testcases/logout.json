@@ -1,0 +1,15 @@
+[
+  {
+    "testCase": "TC_LOGOUT_001",
+    "page": "logout",
+    "path": "/login",
+    "userRef": "valid_user",
+    "steps": ["login", "logout"],
+    "expected": {
+      "url": "login",
+      "textVisible": "You logged out of the secure area",
+      "elementVisible": "usernameInput"
+    },
+    "tags": ["smoke", "logout", "positive"]
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "users": [
+    { "id": "valid_user",   "username": "tomsmith",    "password": "SuperSecretPassword!" },
+    { "id": "invalid_user", "username": "tomsmith",    "password": "wrongpass" },
+    { "id": "locked_user",  "username": "locked_out",  "password": "SuperSecretPassword!" }
+  ]
+}

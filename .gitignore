@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*
+!.env.example
+reports/
+test-results/
+*.log
+.DS_Store
+*.trace.zip*.zip
+TDD-playwright-testing-framework.md
+docs/SPECKIT-breakdown-development-plan.md
+docs/superpowers/

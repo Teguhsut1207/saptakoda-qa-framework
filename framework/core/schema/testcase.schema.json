@@ -1,0 +1,111 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["testCase", "page", "steps", "expected"],
+  "properties": {
+    "testCase": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Z0-9_]+$"
+    },
+    "page": {
+      "type": "string",
+      "enum": ["login", "changePassword", "logout", "genericForm", "otp", "registrationForm"],
+      "description": "Page template to use"
+    },
+    "userRef": {
+      "type": "string",
+      "description": "Reference to user in users.json"
+    },
+    "path": {
+      "type": "string",
+      "description": "Optional path appended to baseUrl for this test case (e.g. '/login')"
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": ["login", "changePassword", "logout", "fillForm", "submitForm", "enterOtp", "fillRegistration"]
+      }
+    },
+    "formData": {
+      "type": "object",
+      "description": "Data passed to fillForm / fillRegistration steps (field values keyed by selector name)"
+    },
+    "otp": {
+      "type": "string",
+      "description": "OTP code for enterOtp step"
+    },
+    "expected": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "description": "Expected URL contains this value (regex)"
+        },
+        "textVisible": {
+          "type": "string",
+          "description": "Text that should be visible on page"
+        },
+        "textNotVisible": {
+          "type": "string",
+          "description": "Text that should NOT be visible on page"
+        },
+        "elementVisible": {
+          "type": "string",
+          "description": "CSS selector or named selector key that should be visible"
+        },
+        "elementNotVisible": {
+          "type": "string",
+          "description": "CSS selector or named selector key that should NOT be visible"
+        },
+        "elementCount": {
+          "type": "object",
+          "required": ["selector", "count"],
+          "properties": {
+            "selector": { "type": "string", "description": "Named selector key or raw CSS" },
+            "count": { "type": "integer", "minimum": 0 }
+          },
+          "description": "Expected number of matching elements"
+        },
+        "textValue": {
+          "type": "object",
+          "required": ["selector", "text"],
+          "properties": {
+            "selector": { "type": "string", "description": "Named selector key or raw CSS" },
+            "text": { "type": "string", "description": "Expected exact text content" }
+          },
+          "description": "Element must have exactly this text"
+        },
+        "inputValue": {
+          "type": "object",
+          "required": ["selector", "value"],
+          "properties": {
+            "selector": { "type": "string", "description": "Named selector key or raw CSS" },
+            "value": { "type": "string", "description": "Expected input value" }
+          },
+          "description": "Input field must have exactly this value"
+        },
+        "attributeValue": {
+          "type": "object",
+          "required": ["selector", "attribute", "value"],
+          "properties": {
+            "selector": { "type": "string", "description": "Named selector key or raw CSS" },
+            "attribute": { "type": "string", "description": "Attribute name to check" },
+            "value": { "type": "string", "description": "Expected attribute value" }
+          },
+          "description": "Element attribute must equal this value"
+        }
+      },
+      "additionalProperties": false,
+      "minProperties": 1
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Tags for filtering tests (smoke, regression, etc.)"
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,5 @@
+{
+  "staging": { "baseUrl": "https://the-internet.herokuapp.com" },
+  "dev": { "baseUrl": "https://the-internet.herokuapp.com" },
+  "local": { "baseUrl": "http://localhost:3000" }
+}

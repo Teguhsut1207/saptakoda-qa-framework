@@ -1,0 +1,19 @@
+{
+  "login": {
+    "usernameInput": "#username",
+    "passwordInput": "#password",
+    "submitBtn": "button[type='submit']",
+    "errorMessage": "#flash",
+    "successMessage": "#flash.success",
+    "logoutLink": "a[href='/logout']"
+  },
+  "logout": {
+    "menuTrigger": null,
+    "logoutBtn": "a[href='/logout']"
+  },
+  "secure": {
+    "successBanner": "#flash.success",
+    "subheader": "h2.subheader",
+    "logoutLink": "a[href='/logout']"
+  }
+}
